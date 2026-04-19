@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+  padding:20px;
+  overflow:hidden;
+}
+
+.card{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(18px);
+  padding:30px 20px;
+  border-radius:25px;
+  width:100%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.25);
+  animation:cardPop 1.2s ease;
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  font-size:2.8rem;
+  margin-bottom:10px;
+  animation:slideDown 1.2s ease;
+}
+
+.heart{
+  font-size:1.8rem;
+  margin:10px 0;
+  animation:heartbeat 1s infinite;
+}
+
+.message span{
+  display:block;
+  opacity:0;
+  animation:fadeLine 1s forwards;
+}
+
+.message span:nth-child(1){animation-delay:1s;}
+.message span:nth-child(2){animation-delay:2s;}
+.message span:nth-child(3){animation-delay:3s;}
+.message span:nth-child(4){animation-delay:4s;}
+.message span:nth-child(5){animation-delay:5s;}
+
+.highlight{
+  font-weight:600;
+}
+
+.monkey{
+  font-size:2rem;
+  margin-top:15px;
+  animation:bounce 2s infinite;
+}
+
+button{
+  margin-top:20px;
+  padding:10px 22px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{transform:scale(1.1);}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+
+@keyframes slideDown{
+  from{transform:translateY(-50px);opacity:0;} 
+  to{transform:translateY(0);opacity:1;} 
+}
+
+@keyframes fadeLine{
+  to{opacity:1;transform:translateY(0);} 
+  from{opacity:0;transform:translateY(10px);} 
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1);} 
+  50%{transform:scale(1.2);} 
+  100%{transform:scale(1);} 
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);} 
+  50%{transform:translateY(-8px);} 
+}
+
+@keyframes cardPop{
+  from{transform:scale(0.8);opacity:0;} 
+  to{transform:scale(1);opacity:1;} 
+}
+
+@media(max-width:500px){
+  h1{font-size:2.3rem;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+  <h1>🎉 Happy Birthday 🎂</h1>
+  <div class="heart">❤️</div>
+
+  <div class="message">
+    <span>I love you ❤️</span>
+    <span>You are a <span class="highlight">beautiful soul</span></span>
+    <span><span class="highlight">You are the apple of my eye</span> 🍎</span>
+    <span>Being with you just feels right…</span>
+    <span>I’m really grateful to have you 💞</span>
+  </div>
+
+  <div class="monkey">🐒💖</div>
+
+  <button onclick="startConfetti()">Celebrate 🎉</button>
+</div>
+
+<script>
+const canvas=document.getElementById('confetti');
+const ctx=canvas.getContext('2d');
+
+function resize(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+}
+resize();
+
+let confetti=[];
+
+function createConfetti(){
+  confetti=[];
+  for(let i=0;i<250;i++){
+    confetti.push({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height-canvas.height,
+      r:Math.random()*6+2,
+      d:Math.random()*50,
+      color:`hsl(${Math.random()*360},100%,60%)`
+    });
+  }
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confetti.forEach(c=>{
+    ctx.fillStyle=c.color;
+    ctx.fillRect(c.x,c.y,c.r,c.r);
+  });
+  update();
+}
+
+function update(){
+  confetti.forEach(c=>{
+    c.y+=Math.cos(c.d)+2.5;
+    c.x+=Math.sin(c.d);
+    if(c.y>canvas.height){
+      c.y=-10;
+      c.x=Math.random()*canvas.width;
+    }
+  });
+}
+
+let animation;
+
+function startConfetti(){
+  createConfetti();
+  if(!animation){
+    animation=setInterval(draw,20);
+  }
+}
+
+window.onload=startConfetti;
+window.addEventListener('resize',resize);
+</script>
+
+</body>
+</html>
